@@ -11,7 +11,7 @@ Ask any question — get answers grounded directly in course transcripts.
 [![PyTorch](https://img.shields.io/badge/PyTorch-CUDA-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org)
 [![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector_DB-FF6B35?style=for-the-badge)](https://trychroma.com)
 [![Ollama](https://img.shields.io/badge/Ollama-Llama_3.1-7C3AED?style=for-the-badge)](https://ollama.ai)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Web_UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io)
+[![Flask](https://img.shields.io/badge/Flask-Web_UI-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com)
 [![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
 
 <br>
@@ -71,6 +71,10 @@ No hallucinations about things the lectures didn't cover — every answer cites 
   │  Embed     │ ──────────► │ Retrieve │ ─────────► │ Generate │ ──► 💬 Answer
   │  query     │   search    │  chunks  │  + context │  answer  │
   └────────────┘             └──────────┘            └──────────┘
+                                                            │
+                                                            ▼
+                                                   🌐 Flask + HTML UI
+                                                   http://localhost:5000
 ```
 
 ---
@@ -89,8 +93,8 @@ No hallucinations about things the lectures didn't cover — every answer cites 
 ### 1 · Clone & set up environment
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/neural-rag.git
-cd neural-rag
+git clone https://github.com/arun4110/Proffesor_RAG.git
+cd Proffesor_RAG
 
 python -m venv venv
 venv\Scripts\activate        # Windows
@@ -129,11 +133,14 @@ python mp3_to_json.py
 # Step 3 — Embed into ChromaDB (GPU)
 python embed_v2.py
 
-# Step 4 — Launch the web UI
+# Step 4 — Start Ollama (in a separate terminal)
+ollama serve
+
+# Step 5 — Launch the web UI
 python app.py
 ```
 
-Open **http://localhost:8501** in your browser. 🎉
+Open **http://localhost:5000** in your browser. 🎉
 
 > **CLI alternative:** `python query_v2.py` for a terminal-based interface.
 
@@ -142,12 +149,13 @@ Open **http://localhost:8501** in your browser. 🎉
 ## 📁 Project Structure
 
 ```
-neural-rag/
+Proffesor_RAG/
 │
 ├── 🔧  convert.py          # Video → MP3  (ffmpeg)
 ├── 🎙️  mp3_to_json.py      # MP3  → JSON transcripts  (Whisper GPU)
 ├── 🔢  embed_v2.py         # JSON → ChromaDB vector store  (nomic-embed GPU)
 ├── 💬  query_v2.py         # CLI query interface
+├── 🌐  app.py              # Flask web server + HTML UI  ← main interface
 │
 ├── 📄  requirements.txt
 ├── 📄  README.md
@@ -183,7 +191,7 @@ All settings live at the top of each script — no config files needed.
 | **Embeddings** | `nomic-ai/nomic-embed-text-v1` | High quality, GPU-native via sentence-transformers |
 | **Vector DB** | ChromaDB (persistent) | Zero-config local vector store with cosine similarity |
 | **LLM** | Llama 3.1 8B via Ollama | Fully local, no API key, great instruction following |
-| **Web UI** | Streamlit | ML-native UI, zero frontend code |
+| **Web UI** | Flask + HTML/CSS/JS | Lightweight custom UI served locally |
 | **GPU** | PyTorch + CUDA | fp16 inference, 64-chunk batches |
 
 ---
@@ -202,7 +210,7 @@ All settings live at the top of each script — no config files needed.
 
 ## 📸 Screenshot
 
-> web UI using Flask and HTML with chat history, source citations, and suggested questions in the sidebar.
+> Flask web UI with chat history, source citations, and suggested questions in the sidebar.
 
 ---
 
@@ -224,6 +232,6 @@ MIT — do whatever you want with it.
 
 <div align="center">
 
-Built with ❤️ using Whisper · ChromaDB · Llama 3.1 · FLASK · HTML
+Built with ❤️ using Whisper · ChromaDB · Llama 3.1 · Flask · HTML
 
 </div>
