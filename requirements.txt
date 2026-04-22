@@ -1,0 +1,8 @@
+torch>=2.0.0
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+openai-whisper
+einops
+flask
+flask-cors
+requests

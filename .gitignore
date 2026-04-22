@@ -1,0 +1,12 @@
+videos/
+audios/
+jsons/
+chroma_db/
+ui/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+Thumbs.db
+.DS_Store
